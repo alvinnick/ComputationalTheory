@@ -25,6 +25,7 @@ the official NIST test vectors.
 | `problems.ipynb` | The notebook: explanations, code and tests for every problem. |
 | `requirements.txt` | Python packages needed to run the notebook. |
 | `README.md` | This file. |
+| `.gitignore` | Files Git should ignore (virtual environment, checkpoints). |
 
 ## What's in the notebook
 
@@ -39,16 +40,18 @@ Each problem builds on the ones before it, so they need to run in order.
 | 5 | Compression function | `H0`, `message_schedule` and `compress` (the 64 rounds) |
 | 6 | Complete SHA-256 | `sha256(msg)`, tested against `hashlib` |
 
-Every problem ends with tests, using `assert` statements that compare results
-against values printed in the standard, NIST's worked examples, or `hashlib`.
-Problem 6 tests:
+The notebook ends with a conclusion covering the results and limitations.
 
+Problems 2–6 end with tests, using `assert` statements that compare results
+against values printed in the standard, NIST's worked examples, or `hashlib`.
+Problem 5 checks random messages of every length from 0 to 199 bytes, plus
+1000 bytes, against `hashlib`. Problem 6 tests:
+
+- the NIST test vectors,
 - the empty message,
 - short ASCII strings,
 - non-ASCII text encoded as UTF-8 (and the same text in other encodings),
-- every message length around the padding boundaries (55/56, 64, 119/120, 128 bytes),
-- a long message of about 30 KB, plus NIST's one-million-`a` vector,
-- random messages of every length from 0 to 299 bytes.
+- every message length around the padding boundaries (55/56, 64, 119/120, 128 bytes).
 
 ## How to run it
 
@@ -57,8 +60,8 @@ You need **Python 3.10 or later**.
 1. Clone the repository and move into it:
 
    ```bash
-   git clone <repository-url>
-   cd <repository-folder>
+   git clone https://github.com/alvinnick/ComputationalTheory.git
+   cd ComputationalTheory
    ```
 
 2. Create and activate a virtual environment (recommended):
@@ -77,19 +80,18 @@ You need **Python 3.10 or later**.
 4. Open the notebook:
 
    ```bash
-   jupyter notebook problems.ipynb
+   jupyter lab problems.ipynb
    ```
 
    VS Code with the Jupyter extension works as well.
 
-5. Run every cell from top to bottom: **Kernel → Restart & Run All** in Jupyter,
-   or **Run All** in VS Code. Later problems use functions defined in earlier
-   ones, so running cells out of order gives `NameError`s.
+5. Run every cell from top to bottom: **Kernel → Restart Kernel and Run All Cells**
+   in JupyterLab, or **Run All** in VS Code. Later problems use functions defined
+   in earlier ones, so running cells out of order gives `NameError`s.
 
 If everything is working, every test cell runs without an `AssertionError`.
-The one-million-`a` test in Problem 6 takes about 10 seconds, because each
-round runs in Python. `hashlib` runs compiled C code and does the same in a few
-milliseconds.
+The implementation is much slower than `hashlib`, because each round runs in
+Python, while `hashlib` runs compiled C code.
 
 ## Design notes
 
