@@ -1,6 +1,9 @@
 # Numerical arrays with fixed-width unsigned integers (uint32), used throughout.
 numpy>=2.0
- 
-# To open and run problems.ipynb.
-jupyter
+
+# Kernel that runs the notebook (needed for VS Code / Codespaces).
+ipykernel
+
+# To open and run problems.ipynb in a browser.
+jupyterlab
  
