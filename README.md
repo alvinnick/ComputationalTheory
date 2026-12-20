@@ -25,7 +25,6 @@ the official NIST test vectors.
 | `problems.ipynb` | The notebook: explanations, code and tests for every problem. |
 | `requirements.txt` | Python packages needed to run the notebook. |
 | `README.md` | This file. |
-| `.gitignore` | Files Git should ignore (virtual environment, checkpoints). |
 
 ## What's in the notebook
 
